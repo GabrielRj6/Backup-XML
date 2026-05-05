@@ -375,14 +375,18 @@ class BackupXMLApp:
         self._centralizar_janela()
     
     def _definir_icone(self):
-        """Tenta definir o ícone da janela."""
+        """Tenta definir o ícone da janela, suportando execução como script ou executável empacotado."""
         try:
-            # Tenta carregar o ícone .ico se existir
-            caminho_ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backup_xml.ico")
+            # Detecta se está rodando como executável (PyInstaller)
+            if hasattr(sys, '_MEIPASS'):
+                caminho_ico = os.path.join(sys._MEIPASS, "backup_xml.ico")
+            else:
+                caminho_ico = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backup_xml.ico")
+
             if os.path.exists(caminho_ico):
                 self.janela.iconbitmap(caminho_ico)
-        except Exception:
-            pass  # Ignora se não conseguir definir o ícone
+        except Exception as e:
+            logger.debug(f"Não foi possível carregar o ícone da janela: {e}")
     
     def _centralizar_janela(self):
         """Centraliza a janela na tela."""
