@@ -1,28 +1,66 @@
-# PyInstaller
+# ═══════════════════════════════════════════
+# ARTEFATOS DE BUILD (PyInstaller)
+# ═══════════════════════════════════════════
 build/
 dist/
 *.spec
 
-# Python
+# ═══════════════════════════════════════════
+# PYTHON
+# ═══════════════════════════════════════════
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyo
 
-# Ambiente virtual
+# ═══════════════════════════════════════════
+# DADOS SENSÍVEIS / CONFIGURAÇÃO LOCAL
+# ═══════════════════════════════════════════
+# Configuração local do usuário (salva último caminho)
+.backup_xml_config.json
+*.config.json
+
+# Logs (podem conter caminhos e CNPJs)
+*.log
+backup_xml_log.txt
+
+# Arquivos XML de clientes (NUNCA subir isso)
+*.xml
+*.XML
+
+# Backups gerados (contém dados de clientes)
+Backup_XML_*.zip
+
+# Pastas de CNPJ / dados fiscais
+[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]/
+
+# ═══════════════════════════════════════════
+# AMBIENTE VIRTUAL
+# ═══════════════════════════════════════════
 venv/
 env/
 .env/
+.venv/
 
-# Temporários
-*.tmp
-icone_temp.png
-
-# IDE
+# ═══════════════════════════════════════════
+# IDE / EDITOR
+# ═══════════════════════════════════════════
 .vscode/
 .idea/
+*.swp
+*.swo
 
-# OS
+# ═══════════════════════════════════════════
+# SISTEMA OPERACIONAL
+# ═══════════════════════════════════════════
 Thumbs.db
 Desktop.ini
 .DS_Store
+ehthumbs.db
+
+# ═══════════════════════════════════════════
+# TEMPORÁRIOS
+# ═══════════════════════════════════════════
+*.tmp
+*.temp
+icone_temp.png
