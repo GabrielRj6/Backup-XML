@@ -37,6 +37,7 @@ pyinstaller --noconfirm ^
     --name "Backup XML" ^
     --icon "backup_xml.ico" ^
     --add-data "backup_xml.ico;." ^
+    --version-file "version_info.txt" ^
     backup_xml.py
 
 echo.
